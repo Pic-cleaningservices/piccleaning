@@ -153,24 +153,42 @@ window.updateMobileCart = function() {
 };
 
 // 5. CHECKOUT
+function buildCheckoutMessage() {
+    let total = 0;
+    const lines = ['New Order:'];
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        lines.push(`${item.name} (x${item.qty}) - ₦${itemTotal.toLocaleString()}`);
+    });
+
+    lines.push('', `Total: ₦${total.toLocaleString()}`, 'Please confirm my order');
+    return lines.join('\n');
+}
+
+function isMobileDevice() {
+    return /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+}
+
 window.checkout = function() {
     if (cart.length === 0) return alert('Cart is empty');
 
-    let message = '🛍️ New Order:%0A';
-    let total = 0;
-    cart.forEach(item => {
-        message += `• ${item.name} (x${item.qty}) - ₦${(item.price * item.qty).toLocaleString()}%0A`;
-        total += item.price * item.qty;
-    });
-    message += `%0ATotal: ₦${total.toLocaleString()}%0APlease confirm my order ✅`;
-
     const phone = '2348163645085';
-    const url = /Mobi|Android/i.test(navigator.userAgent)
-        ? `https://api.whatsapp.com/send?phone=${phone}&text=${message}`
+    const message = encodeURIComponent(buildCheckoutMessage());
+    const url = isMobileDevice()
+        ? `https://wa.me/${phone}?text=${message}`
         : `https://web.whatsapp.com/send?phone=${phone}&text=${message}`;
 
-    window.open(url, '_blank');
+    if (isMobileDevice()) {
+        window.location.href = url;
+        return;
+    }
+
+    window.open(url, '_blank', 'noopener,noreferrer');
 };
+
+window.mobileCheckout = window.checkout;
 
 // 6. INITIALIZATION
 document.addEventListener('DOMContentLoaded', () => {

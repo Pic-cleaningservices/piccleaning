@@ -5525,7 +5525,7 @@ input, select, textarea {
 
 															<header style="background-color: #00000000;" id="cart-btn" class="flex flex-col sm:flex-row sm:justify-between sm:items-center p-4 shadow-sm bg-white gap-3">
     <div class="flex items-center gap-3">
-        <div style="background-color: #00000000;" id="cart-btn" class="relative cursor-pointer">
+        <div style="background-color: #00000000;" class="relative cursor-pointer">
             <span class="material-icons text-white" >shopping_cart</span>
             <span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full px-2 py-0.5">0</span>
         </div>
@@ -5610,7 +5610,7 @@ input, select, textarea {
 
 <header style="background-color: #00000000;" id="mobile-cart-btn" class="flex flex-col sm:flex-row sm:justify-between sm:items-center p-4 shadow-sm bg-white gap-3">
     <div class="flex items-center gap-3">
-        <div style="background-color: #00000000;" id="mobile-cart-btn" class="relative cursor-pointer">
+        <div style="background-color: #00000000;" class="relative cursor-pointer">
             <span class="material-icons text-white" >shopping_cart</span>
             <span id="mobile-cart-count" class="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full px-2 py-0.5">0</span>
         </div>
@@ -5618,8 +5618,6 @@ input, select, textarea {
 </header>
 
 
-
-<div id="overlay" class="fixed inset-0 bg-black bg-opacity-30 hidden"></div>
 
 <!-- Mobile Cart Drawer (independent from desktop) -->
 <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-30 hidden"></div>
@@ -5631,7 +5629,7 @@ input, select, textarea {
 	<ul id="mobile-cart-items" class="flex-1 space-y-2 overflow-y-auto"></ul>
 	<div class="mt-4 border-t pt-2">
 	 <p class="font-semibold text-gray-300">Total: ₦<span id="mobile-cart-total">0</span></p>
-	 <button onclick="mobileCheckout()" class="w-full mt-3 bg-green-600 text-white py-2 rounded-xl hover:bg-green-700 transition">Checkout on WhatsApp</button>
+	 <button onclick="checkout()" class="w-full mt-3 bg-green-600 text-white py-2 rounded-xl hover:bg-green-700 transition">Checkout on WhatsApp</button>
 	</div>
 </aside>
 
@@ -5639,9 +5637,6 @@ input, select, textarea {
 	<source src="https://actions.google.com/sounds/v1/cartoon/pop.ogg" type="audio/ogg">
 	<source src="https://actions.google.com/sounds/v1/cartoon/pop.mp3" type="audio/mpeg">
 </audio>
-
-<script src="mobilecart.js"></script>
-
 
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 <link rel="stylesheet" href="./mobilestyles.css" rel="stylesheet">
