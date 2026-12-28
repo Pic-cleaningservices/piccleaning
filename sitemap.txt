@@ -5,7 +5,8 @@
   <url><loc>https://piccleaningservices.github.io/piccleaning/contactus.html</loc><lastmod>2025-10-09</lastmod></url>
   <url><loc>https://piccleaningservices.github.io/piccleaning/ourservices.html</loc><lastmod>2025-10-09</lastmod></url>
   <url><loc>https://piccleaningservices.github.io/piccleaning/homecleaning.html</loc><lastmod>2025-10-09</lastmod></url>
-  <url><loc>https://piccleaningservices.github.io/piccleaning/industrialcleaning.html</loc><lastmod>2025-10-09</lastmod></url>
+  <url><loc>https://piccleaningservices.github.io/piccleaning/postconstructioncleaning.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piccleaningservices.github.io/piccleaning/officecleaning.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://piccleaningservices.github.io/piccleaning/hireequipments.html</loc><lastmod>2025-10-09</lastmod></url>
   <url><loc>https://piccleaningservices.github.io/piccleaning/laundry.html</loc><lastmod>2025-10-09</lastmod></url>
   <url><loc>https://piccleaningservices.github.io/piccleaning/service.html</loc><lastmod>2025-10-09</lastmod></url>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Cleaning | Pic Cleaning Services</title>
+<link rel="icon" href="./index_files/piclogo-removebg-preview.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8fafc;color:#1e293b;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 5%;background:rgb(73,23,153)}
+header img{width:60px}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+nav a{color:#fff;text-decoration:none}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;color:#fff;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('./aboutus_files/picclean001.jpg.jpeg') center/cover}
+h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.2;color:#7dd3fc}
+.hero p{max-width:650px;margin:20px 0 30px}
+.btn{display:inline-block;padding:15px 30px;border:0;border-radius:50px;background:linear-gradient(135deg,#2563eb,#10b981);color:#fff;font-size:1.1rem;font-weight:600;text-decoration:none;cursor:pointer}
+section{padding:70px 5%;max-width:1200px;margin:auto}
+h2{text-align:center;font-size:2rem;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:#fff;padding:28px;border-radius:15px;border-left:5px solid #2563eb;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card i{font-size:2.2rem;color:#2563eb;margin-bottom:12px}
+form{max-width:650px;margin:auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.1)}
+label{display:block;font-weight:600;margin-bottom:18px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;background:#fff;color:#000}
+form .btn{width:100%}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html"><img src="./index_files/piclogo-removebg-preview.png" alt="PIC Cleaning home"></a>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./aboutus.html">About Us</a>
+    <a href="./ourservices.html">Our Services</a>
+    <a href="./contactus.html">Contact Us</a>
+    <a href="./shop.html">Shop Now</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Office Cleaning</h1>
+  <p>A clean office for your staff and visitors. Book a one-time clean or regular cleaning.</p>
+  <a class="btn" href="tel:+2348163645085">Call +234 816 364 5085</a>
+</div>
+
+<section>
+  <h2>What We Clean</h2>
+  <div class="grid">
+    <div class="card"><i class="fas fa-desktop"></i><h3>Desks and workspaces</h3><p>Desks, chairs and shared surfaces dusted and wiped.</p></div>
+    <div class="card"><i class="fas fa-broom"></i><h3>Floors and carpets</h3><p>Floors swept and mopped, carpets vacuumed.</p></div>
+    <div class="card"><i class="fas fa-restroom"></i><h3>Toilets and pantry</h3><p>Toilets and pantry areas cleaned and sanitised.</p></div>
+    <div class="card"><i class="fas fa-trash-alt"></i><h3>Waste removal</h3><p>Bins emptied and office waste taken out.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Request a Cleaning</h2>
+  <form id="request">
+    <label>Your name<input name="Name" required></label>
+    <label>Phone number<input name="Phone" type="tel" required></label>
+    <label>How often?
+      <select name="How often" required>
+        <option value="">Select one</option>
+        <option>One time</option><option>Daily</option><option>Weekly</option><option>Monthly</option>
+      </select>
+    </label>
+    <label>Location<input name="Location" required></label>
+    <label>Details<textarea name="Details" rows="4" placeholder="Office size, number of rooms, preferred date" required></textarea></label>
+    <button class="btn" type="submit">Send request on WhatsApp</button>
+  </form>
+</section>
+
+<footer>&copy; 2026 Pic Cleaning Services. All rights reserved.</footer>
+
+<script>
+document.getElementById('request').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const lines = [...new FormData(this)].map(([key, value]) => `${key}: ${value}`);
+  const text = encodeURIComponent('Office Cleaning Request\n' + lines.join('\n'));
+  window.location.href = `https://wa.me/2348163645085?text=${text}`;
+});
+</script>
+</body>
+</html>
