@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an Appointment | Pic Cleaning Services</title>
+<link rel="icon" href="./index_files/piclogo-removebg-preview.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8fafc;color:#1e293b;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 5%;background:rgb(73,23,153)}
+header img{width:60px}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+nav a{color:#fff;text-decoration:none}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;color:#fff;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('./aboutus_files/picclean001.jpg.jpeg') center/cover}
+h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.2;color:#7dd3fc}
+.hero p{max-width:650px;margin:20px 0 30px}
+.btn{display:inline-block;padding:15px 30px;border:0;border-radius:50px;background:linear-gradient(135deg,#2563eb,#10b981);color:#fff;font-size:1.1rem;font-weight:600;text-decoration:none;cursor:pointer}
+section{padding:70px 5%;max-width:1200px;margin:auto}
+h2{text-align:center;font-size:2rem;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:#fff;padding:28px;border-radius:15px;border-left:5px solid #2563eb;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card i{font-size:2.2rem;color:#2563eb;margin-bottom:12px}
+form{max-width:650px;margin:auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.1)}
+label{display:block;font-weight:600;margin-bottom:18px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;background:#fff;color:#000}
+form .btn{width:100%}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html"><img src="./index_files/piclogo-removebg-preview.png" alt="PIC Cleaning home"></a>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./aboutus.html">About Us</a>
+    <a href="./ourservices.html">Our Services</a>
+    <a href="./contactus.html">Contact Us</a>
+    <a href="./shop.html">Shop Now</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Book an Appointment</h2>
+  <form id="booking">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Service
+      <select name="service" required>
+        <option value="">Select one</option>
+        <option>Home Cleaning</option><option>Office Cleaning</option>
+        <option>Post-Construction Cleaning</option><option>Laundry Service</option>
+      </select>
+    </label>
+    <label>Address<input name="address" autocomplete="street-address" required></label>
+    <label>Preferred date<input name="booking_date" type="date" required></label>
+    <label>Notes (optional)<textarea name="notes" rows="3"></textarea></label>
+    <button class="btn" type="submit">Request booking</button>
+    <p id="message" role="status"></p>
+  </form>
+</section>
+
+<footer>&copy; 2026 Pic Cleaning Services. All rights reserved.</footer>
+
+<script>
+const SUPABASE_URL = 'https://qamwgvnlqsfduzzjdnjw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_aGFk-jdbyvZfDKHGk7EpDQ_Ihy__7iI';
+
+const form = document.getElementById('booking');
+const message = document.getElementById('message');
+const now = new Date();
+form.booking_date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  message.textContent = 'Sending...';
+  try {
+    const response = await fetch(SUPABASE_URL + '/rest/v1/bookings', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    if (!response.ok) throw new Error(await response.text());
+    form.reset();
+    message.textContent = 'Thank you! We have received your request and will contact you.';
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Sorry, that did not send. Please try again or call +234 816 364 5085.';
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
