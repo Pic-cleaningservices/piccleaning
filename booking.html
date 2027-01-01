@@ -43,57 +43,115 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px}
 </header>
 
 <section>
-  <h2>Book an Appointment</h2>
-  <form id="booking">
-    <label>Your name<input name="name" autocomplete="name" required></label>
-    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required></label>
-    <label>Service
-      <select name="service" required>
-        <option value="">Select one</option>
-        <option>Home Cleaning</option><option>Office Cleaning</option>
-        <option>Post-Construction Cleaning</option><option>Laundry Service</option>
-      </select>
-    </label>
-    <label>Address<input name="address" autocomplete="street-address" required></label>
-    <label>Preferred date<input name="booking_date" type="date" required></label>
-    <label>Notes (optional)<textarea name="notes" rows="3"></textarea></label>
-    <button class="btn" type="submit">Request booking</button>
-    <p id="message" role="status"></p>
-  </form>
+<h2>Book a Cleaning</h2>
+<form id="booking">
+<label>Service<select name="service"><option value="home">Home Cleaning (one time)</option><option value="post">Post-Construction Cleaning</option></select></label>
+<label>Bedrooms<select name="beds"><option value="1">1 bedroom</option><option value="2">2 bedrooms</option><option value="3">3 bedrooms</option><option value="4">4 bedrooms</option><option value="5">5 bedrooms</option><option value="6">6 bedrooms</option><option value="7">7 bedrooms</option></select></label>
+<label>Package<select name="pack"></select></label>
+<details style="margin-bottom:18px"><summary>See what's included</summary><p id="included"></p></details>
+<div id="homeOnly">
+<label>Visitors' toilet (+₦2,000)<select name="toilet"><option value="0">No</option><option value="1">Yes</option></select></label>
+<details style="margin-bottom:18px"><summary>Add-ons</summary>
+<label>Sofa/chair seats, machine (₦7,000 each)<input name="seats" type="number" min="0" max="50" value="0"></label>
+<label>Sofa/chair seats, machine + steam (₦10,000 each)<input name="steam" type="number" min="0" max="50" value="0"></label>
+<label>Centre rugs (₦10,000 each)<input name="rugc" type="number" min="0" max="50" value="0"></label>
+<label>Full rugs (₦20,000 each)<input name="rugf" type="number" min="0" max="50" value="0"></label>
+<label>Thick curtains, wash (₦2,000 each)<input name="tw" type="number" min="0" max="50" value="0"></label>
+<label>Thick curtains, wash + iron (₦3,000 each)<input name="ti" type="number" min="0" max="50" value="0"></label>
+<label>Light curtains, wash (₦1,500 each)<input name="lw" type="number" min="0" max="50" value="0"></label>
+<label>Light curtains, wash + iron (₦2,500 each)<input name="li" type="number" min="0" max="50" value="0"></label>
+<p><a href="./shop.html" target="_blank">Buy cleaning supplies</a></p></details>
+</div>
+<div id="postOnly">
+<label>House type<select name="house"><option>Bungalow</option><option>Duplex</option><option>Flat / storey building</option></select></label>
+<label>Number of flat units<input name="units" type="number" min="1" value="1"></label>
+<label>Is the building work finished?<select name="finished"><option>Work is finished</option><option>Work is still going on</option></select></label>
+<label>Water and electricity available?<select name="utilities"><option>Both</option><option>Water only</option><option>Electricity only</option><option>Neither</option></select></label>
+<label>Inspection before we give a price?<select name="inspection"><option>Yes</option><option>No</option></select></label>
+</div>
+<label>Location (full address)<input name="address" required></label>
+<label>Day<input name="booking_date" type="date" required></label>
+<label>Time<input name="time" type="time" required></label>
+<label>Name<input name="name" required></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" required></label>
+<label>Phone number<input name="phone" type="tel" required></label>
+<label>Email<input name="email" type="email" required></label>
+<p id="price" style="font-weight:600;margin-bottom:15px"></p>
+<button class="btn" type="submit"></button>
+<p id="message" role="status"></p>
+<p style="text-align:center;margin-top:15px"><a href="https://wa.me/2348163645085?text=I%20want%20regular%20monthly%20cleaning">Want regular monthly cleaning? Chat on WhatsApp</a></p>
+</form>
 </section>
-
 <footer>&copy; 2026 Pic Cleaning Services. All rights reserved.</footer>
-
 <script>
-const SUPABASE_URL = 'https://qamwgvnlqsfduzzjdnjw.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_aGFk-jdbyvZfDKHGk7EpDQ_Ihy__7iI';
-
-const form = document.getElementById('booking');
-const message = document.getElementById('message');
+const URL_ = 'https://qamwgvnlqsfduzzjdnjw.supabase.co/functions/v1/booking-payment';
+const KEY = 'sb_publishable_aGFk-jdbyvZfDKHGk7EpDQ_Ihy__7iI';
+const HOME = {Standard:[15,25,35,45,65,85,120], Deep:[18,30,40,50,70,90,125], Premium:[20,35,45,55,75,95,130]};
+const POST = {Standard:[60,130,250,350,650,750,900], Premium:[80,180,300,450,750,850,1000]};
+const EXTRA = {seats:7000,steam:10000,rugc:10000,rugf:20000,tw:2000,ti:3000,lw:1500,li:2500};
+const INFO = {
+  home: {
+    Standard:'Regular cleaning: dusting, sweeping and mopping, kitchen surfaces, basic bathroom and toilet cleaning, tidying, trained staff with ID, standard supplies, final check.',
+    Deep:'Ceilings and corners, floor scrubbing and stain removal, steam kitchen degreasing, bathroom disinfection, windows, doors and walls, cobwebs, behind furniture and appliances, high-touch disinfection, odour removal, final check.',
+    Premium:'Everything in Deep, plus PIC branded supplies, professional machines and a supervisor’s check.'},
+  post: {
+    Standard:'Light dust and debris removal, walls and ceilings, floors, windows, doors, kitchen, bathrooms, paint splashes where possible, switches and fittings, cobwebs, final check.',
+    Premium:'Everything in Standard, plus machines, stubborn dust removal, detailed floors, windows, kitchen and bathrooms, a second round of cleaning, polishing, disinfection and a supervisor’s check.'}
+};
+const f = document.getElementById('booking');
+const $ = id => document.getElementById(id);
+const naira = n => '₦' + n.toLocaleString('en-NG');
+let lastService;
+function update() {
+  const service = f.service.value, home = service === 'home';
+  if (service !== lastService) {
+    f.pack.innerHTML = Object.keys(home ? HOME : POST).map(p => `<option>${p}</option>`).join('');
+    lastService = service;
+  }
+  $('homeOnly').hidden = !home;
+  $('postOnly').hidden = home;
+  $('included').textContent = INFO[service][f.pack.value];
+  let total = (home ? HOME : POST)[f.pack.value][f.beds.value - 1] * 1000;
+  if (home) {
+    total += f.toilet.value * 2000;
+    for (const k in EXTRA) total += EXTRA[k] * (f[k].value || 0);
+  }
+  $('price').textContent = home
+    ? `Total: ${naira(total)}. Pay 50% now: ${naira(total / 2)}`
+    : `Estimated price: ${naira(total)} per unit. Final quote after review.`;
+  f.querySelector('button').textContent = home ? 'Pay 50% deposit' : 'Book appointment';
+}
+f.addEventListener('input', update);
+update();
 const now = new Date();
-form.booking_date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-
-form.addEventListener('submit', async (e) => {
+f.booking_date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+async function server(body) {
+  const r = await fetch(URL_, {method:'POST', headers:{apikey:KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+f.addEventListener('submit', async e => {
   e.preventDefault();
-  const button = form.querySelector('button');
+  const button = f.querySelector('button');
   button.disabled = true;
-  message.textContent = 'Sending...';
+  $('message').textContent = 'Please wait...';
   try {
-    const response = await fetch(SUPABASE_URL + '/rest/v1/bookings', {
-      method: 'POST',
-      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
-    });
-    if (!response.ok) throw new Error(await response.text());
-    form.reset();
-    message.textContent = 'Thank you! We have received your request and will contact you.';
+    const data = await server({action:'pay', ...Object.fromEntries(new FormData(f))});
+    if (data.url) { location.href = data.url; return; }
+    $('message').innerHTML = (f.inspection.value === 'Yes'
+      ? 'Thank you! We’ll contact you on WhatsApp to arrange your inspection.'
+      : 'Thank you! We’ll send your quotation on WhatsApp.')
+      + ' <a href="https://wa.me/2348163645085?text=Here%20are%20photos%20for%20my%20booking">Send photos (optional)</a>';
   } catch (error) {
-    console.error(error);
-    message.textContent = 'Sorry, that did not send. Please try again or call +234 816 364 5085.';
+    $('message').textContent = 'Sorry, that did not work. Please call +234 816 364 5085.';
   }
   button.disabled = false;
 });
+const reference = new URLSearchParams(location.search).get('reference');
+if (reference) server({action:'verify', reference})
+  .then(d => $('message').textContent = d.paid ? 'Deposit received. Your booking is in!' : 'We have not received your payment yet.')
+  .catch(() => $('message').textContent = 'We could not check your payment. Please call us.');
 </script>
 </body>
 </html>
